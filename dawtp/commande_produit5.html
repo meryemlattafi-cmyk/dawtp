@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -73,14 +73,14 @@
       font-weight: bold;
       color: #333;
     }
-    .detail-row input[type="text"] {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1px solid rgba(203, 186, 206, 0.6);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(10px);
-      font-size: 1rem;
+    .color-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .color-row input[type="radio"] {
+      margin-right: 5px;
+      accent-color: #cbbace;
     }
     .detail-row input[type="number"] {
       width: 90px;
@@ -90,15 +90,6 @@
       background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(10px);
       font-size: 1rem;
-    }
-    .color-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .color-row input[type="checkbox"] {
-      margin-right: 5px;
-      accent-color: #cbbace;
     }
     .buttons {
       margin-top: auto;
@@ -136,47 +127,40 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(195, 183, 228, 0.4);
     }
-    @media (max-width: 768px) {
-      .horizontal-card {
-        flex-direction: column;
-        max-width: 95%;
-      }
-      .card-image {
-        height: 250px;
-      }
-      .card-image img {
-        border-radius: 20px 20px 0 0;
-      }
-      .buttons {
-        flex-direction: column;
-      }
-    }
   </style>
-</head><body>
+</head>
+<body>
 <h1>Order Nail Service</h1>
 <div class="horizontal-card">
   <div class="card-image">
-    <img src="redgp.jpg" alt="White Gel Polish">
+    <img src="whitegl.jpg" alt="White Gel Polish">
   </div>
   <div class="card-details">
-    <div class="detail-row"><span class="label">Salon:</span><span class="value">Nail Salon</span></div>
-    <div class="detail-row"><span class="label">Product:</span><span class="value">White Gel Polish</span></div>
-    <div class="detail-row"><span class="label">Reference:</span><span class="value">NAIL005</span></div>
-    <div class="detail-row"><span class="label">Price:</span><span class="value">350 DA</span></div>
-    <div class="detail-row">
-      <span class="label">Color:</span>
-      <span class="value color-row">
-        <label><input type="checkbox" name="color" value="Red"> Red</label>
-        <label><input type="checkbox" name="color" value="Pink"> Pink</label>
-        <label><input type="checkbox" name="color" value="White"> White</label>
-        <label><input type="checkbox" name="color" value="Yellow"> Yellow</label>
-      </span>
-    </div>
-    <div class="detail-row"><span class="label">Quantity:</span><input type="number" name="quantity" min="1" value="1" required></div>
-    <div class="buttons">
-      <button type="reset" class="cancel-btn">Cancel</button>
-      <button type="submit" class="order-btn">Send Order</button>
-    </div>
+    <form action="commande_produit.php" method="POST" onsubmit="return Validation_order()">
+      <input type="hidden" name="vendeur" value="Nail Salon">
+      <input type="hidden" name="price" value="310">
+      <input type="hidden" name="ref" value="NAIL005">
+      <div class="detail-row"><span class="label">Salon:</span><span class="value">Nail Salon</span></div>
+      <div class="detail-row"><span class="label">Product:</span><span class="value">White Gel Polish</span></div>
+      <div class="detail-row"><span class="label">Reference:</span><span class="value">NAIL005</span></div>
+      <div class="detail-row"><span class="label">Price:</span><span class="value">310 DA</span></div>
+      <div class="detail-row">
+        <span class="label">Color:</span>
+        <span class="value color-row">
+          <label><input type="radio" name="color" value="Red" required> Red</label>
+          <label><input type="radio" name="color" value="Pink"> Pink</label>
+          <label><input type="radio" name="color" value="White"> White</label>
+          <label><input type="radio" name="color" value="Yellow"> Yellow</label>
+        </span>
+      </div>
+      <div class="detail-row"><span class="label">Quantity:</span>
+        <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+      </div>
+      <div class="buttons">
+        <button type="reset" class="cancel-btn">Cancel</button>
+        <button type="submit" class="order-btn">Send Order</button>
+      </div>
+    </form>
   </div>
 </div>
 </body>
